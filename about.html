@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1220"/>
+  <title> FoodCart</title>
+<style>
+*{
+  box-sizing:border-box
+}
+body{
+  height:100%
+}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+  color:black;
+  background:linear-gradient(180deg,#da4901,#8f5e46 60%,#b8b4ac);
+}
+  .site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 20px;
+  border-bottom:1px solid black;
+   }
+   .burger{
+    display:none;
+    flex-direction:column;
+    gap:4px;
+    background:transparent;
+    border:0;
+    cursor:pointer
+  }
+   .burger span{
+    width:24px;
+    height:2px;
+    background:#cbd5e1;
+    transition:.3s;
+    border-radius:2px
+  }
+   .page-hero{
+    max-width:1200px;
+    margin:0 auto;
+    padding:30px 20px;
+    border-bottom:1px solid black
+  }
+   .display{
+    font-size: clamp(32px, 3.8vw, 56px);
+    line-height:1.05;
+    margin:0 0 10px
+  }
+   .lead{
+    margin:0 0 18px;
+    font-size:clamp(14px,1.8vw,18px)
+  }
+   .section{
+    max-width:1200px;
+    margin:0 auto;
+    padding:20px
+  }
+  .grid{
+    display:grid;
+    gap:16px
+  }
+  .two{
+    grid-template-columns:1.1fr 1fr
+  }
+  .card {
+    background: #000000;
+    border-radius:20px; ;
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    color: aliceblue;
+  }
+
+  .hover-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45)
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-bottom: 1px solid black;
+  }
+
+  .card-body {
+    padding: 18px 16px;
+  }
+  
+  .hover-float{
+    transition: transform .2s
+  }
+  .hover-float:hover{
+    transform: translateY(-4px)
+  }
+  .badge{
+    display:inline-flex;
+    padding:8px 12px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:rgba(255,255,255,.03);
+    font-weight:700
+  }
+  .badge:hover{
+    transform:translateY(-2px);
+    box-shadow:0 15px 40px rgba(0,0,0,.35)
+  }
+  .site-footer{
+  border-top:1px solid var black;
+  margin-top:20px;
+  padding:20px;
+  background-color: rgb(255, 255, 255);
+  color: #000000; 
+
+  }
+  .footer-cols{
+    display:grid;
+    gap:16px;
+    grid-template-columns:2fr 1fr 1fr;
+    max-width:1200px;
+    margin:0 auto
+  }
+</style>
+</head><body>
+  
+  <header class="site-header">
+      <a href="index.HTML" class="brand">
+      <span style="font-size: 40px;color: black;"><b>FoodCart</b></span>
+      </a>
+  </header>
+    
+  <main>
+    <section class="page-hero">
+      <h1 class="display">About FoodCart</h1>
+      <p class="lead">We blend technology and taste to deliver happiness.</p>
+    </section>
+    <section class="section">
+      <div class="grid two">
+        <div class="prose">
+          <h3>Our story</h3>
+          <p>Started by a small team of food lovers and developers, we aim to craft the smoothest ordering experience.</p>
+          <p>Every pixel and every ingredient is curated for delight.</p>
+          <div class="stack">
+            <div class="badge hover-float">Fast Delivery</div>
+            <div class="badge hover-float">Fresh Kitchens</div>
+            <div class="badge hover-float">24×7 Support</div>
+          </div>
+        </div>
+        <div class="card hover-card">
+          <img src="happy.jpg" alt="Our process"/>
+          <div class="card-body">
+            <h3>Tech-first, customer-obsessed</h3>
+            <p>From route optimization to heat-retaining packaging, we sweat the details so you don’t have to.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+    <footer class="site-footer">
+      <div class="footer-cols">
+        <div>
+           <a href="index.HTML" class="brand">
+          <span style="font-size: 40px;color: black;"><b>FoodCart</b></span>
+          <p>Fresh, fast, and flavorful. Order your favorites in seconds.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.HTML">Home</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>support@FoodCart.example</li>
+            <li>+91-9451876563</li>
+            <li>Lucknow, India</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">© 2025 FoodCart. All rights reserved.</p>
+    </footer>
+</body>
+</html>

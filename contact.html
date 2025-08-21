@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1220"/>
+  <title>MCODE Foods</title>
+  <style>
+  .site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 20px;
+  border-bottom:1px solid black;
+}
+.page-hero{
+  max-width:1200px;
+  margin:0 auto;
+  padding:30px 20px;
+  border-bottom:1px solid black}
+.lead{
+  margin:0 0 18px;
+  font-size:clamp(14px,1.8vw,18px)
+}
+.display{
+  font-size: clamp(32px, 3.8vw, 56px);
+  line-height:1.05;
+  margin:0 0 10px
+}
+.section{
+  max-width:500px;
+  margin:0 auto;
+  padding:20px
+}
+.hover-card{
+  cursor:pointer
+}
+.card{
+  border:1px solid black;
+  background:orange;
+  border-radius:20px;
+  overflow:hidden;
+  transition:transform .2s, box-shadow .2s, border-color .2s
+}
+.grid{
+  display:grid;
+  gap:16px
+}
+.two{
+  grid-template-columns:1.1fr 1fr
+}
+.form{
+  padding:16px;
+  display:grid;
+  gap:12px
+}
+.form-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap
+}
+.muted{
+  color:#9aa5b1
+}
+.site-footer{
+  border-top:1px solid var black;
+  margin-top:20px;
+  padding:20px;
+  background-color: rgb(255, 255, 255);
+  color: #000000; 
+
+  }
+  .footer-cols{
+    display:grid;
+    gap:16px;
+    grid-template-columns:2fr 1fr 1fr;
+    max-width:1200px;
+    margin:0 auto
+  }
+  .copyright{text-align:center;color:#94a3b8}
+
+  </style>
+</head>
+<body>
+  
+    <header class="site-header">
+      <a href="index.HTML" class="brand"></a>
+    </header>    
+  <main>
+    <section class="page-hero">
+      <h1 class="display">Contact us</h1>
+      <p class="lead">Questions, feedback, or partnership ideas? We’d love to hear.</p>
+    </section>
+    <section class="section">
+      <form class="card form hover-card" id="contactForm">
+        <div class="grid two">
+          <label>Full Name
+            <input type="text" name="name" placeholder="Your name" required/>
+          </label>
+          <label>Email
+            <input type="email" name="email" placeholder="you@example.com" required/>
+          </label>
+        </div>
+        <label>Subject
+          <input type="text" name="subject" placeholder="What's this about?" required/>
+        </label>
+        <label>Message
+          <textarea name="message" rows="5" placeholder="Write your message…" required></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Send Message</button>
+          <button class="btn ghost" type="reset">Reset</button>
+        </div>
+        <p class="muted" id="contactNote">We usually reply within 24 hours.</p>
+      </form>
+    </section>
+  </main>
+  
+    <footer class="site-footer">
+      <div class="footer-cols">
+        <div>
+          <h1><b>FoodCart</b></h1>
+          <p>Fresh, fast, and flavorful. Order your favorites in seconds.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.HTML">Home</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>support@FoodCart.example</li>
+            <li>+91-9451876563</li>
+            <li>Lucknow, India</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">© 2025 FoodCart. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,643 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FoodCart — Order Fresh Meals</title>
+  <style>
+    :root{
+      --bg:#0f0f12;
+      --card:#15151b;
+      --muted:#000000;
+      --text:#fcfcfc;
+      --brand:#000000;
+      --brand-2:#000000;
+      --ok:#000000;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:20px;
+      --radius-lg:28px;
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{
+        margin:0;
+        background:linear-gradient(180deg,#e77f00 0%, #d68f00 100%);
+        color:var(--text);
+        font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif
+    }
+    img{
+        max-width:100%;
+        display:block
+    }
+    a{
+        color:inherit;
+        text-decoration:none
+    }
+    button{
+        font:inherit;
+        cursor:pointer;
+        border:none
+    }
+    .container{
+        max-width:var(--max);
+        margin-inline:auto;
+        padding:0 20px
+    }
+    .nav{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter:saturate(140%) blur(8px);
+      background:rgba(16,16,22,.6);border-bottom:1px solid rgba(0, 0, 0, 0.06)
+    }
+    .nav-row{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:16px;
+        padding:14px 0
+    }
+    .brand{
+        display:flex;
+        align-items:center;
+        gap:10px;
+        font-weight:700;
+        letter-spacing:.3px
+    }
+    .logo{
+        width:38px;
+        height:38px;
+        border-radius:12px;
+        background: radial-gradient(120% 120% at 30% 20%, #ff8a67 0 40%, transparent 41%),
+        linear-gradient(135deg,var(--brand),#ff8a67 60%, #ffb199)
+    }
+    .nav-links{
+        display:flex;
+        gap:18px;
+        align-items:center
+    }
+    .nav-links a{
+        opacity:.85}
+    .nav-links a:hover{opacity:1}
+    .btn{
+      padding:10px 16px;
+      border-radius:14px;
+      background:var(--brand);
+      color:#fff;
+      box-shadow:0 8px 18px rgba(0, 0, 0, 0.25);
+      transition:.25s transform
+    }
+    .btn:hover{
+        transform:translateY(-1px)
+    }
+    .ghost{
+        background:transparent;
+        border:1px solid rgba(0, 0, 0, 0.14)
+    }
+    .mobile-toggle{
+        display:none
+    }
+    .hero{
+        padding:64px 0 32px
+    }
+    .hero-grid{
+        display:grid;
+        grid-template-columns:1.1fr .9fr;
+        gap:32px;
+        align-items:center
+    }
+    .title{
+        font-size:clamp(28px,4.5vw,54px);
+        line-height:1.12;
+        margin:0 0 14px
+    }
+    .subtitle{
+        color:var(--muted);
+        max-width:58ch;
+        margin:0 0 24px
+    }
+    .search{
+      background:var(--card);
+      border:1px solid rgba(0, 0, 0, 0.06);
+      border-radius:18px;
+      padding:10px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      max-width:520px
+    }
+    .search input{
+        flex:1;
+        background:transparent;
+        border:none;
+        color:var(--text);
+        padding:12px
+    }
+    .hero-cta{
+        display:flex;
+        gap:12px;
+        flex-wrap:wrap;
+        margin-top:18px
+    }
+    .stats{
+        display:flex;
+        gap:22px;
+        margin-top:28px;
+        color:var(--muted);
+        font-weight:500
+    }
+    .stat b{
+        color:var(--text)
+    }
+    .hero-card{
+      background:radial-gradient(120% 120% at 80% -10%, rgba(0, 0, 0, 0.25), transparent 60%),var(--card);
+      border:1px solid rgba(0, 0, 0, 0.08);
+      border-radius:var(--radius-lg);
+      padding:20px;
+      box-shadow:var(--shadow)
+    }
+    .phone{
+      aspect-ratio:3/5;
+      border-radius:28px;
+      border:1px solid rgba(255,255,255,.1);
+      overflow:hidden;
+      background:#0c0c10;
+      position:relative
+    }
+    .phone .status{
+        display:flex;
+        justify-content:space-between;
+        padding:10px 12px;
+        color:#000000;
+        font-size:12px
+    }
+    .dish-list{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+        padding:12px
+    }
+    .dish{
+        background:#0f1016;
+        border:1px solid rgba(0, 0, 0, 0.06);
+        border-radius:16px;
+        padding:10px;
+        display:flex;
+        gap:10px;
+        align-items:center
+    }
+    .dish img{
+        width:48px;
+        height:48px;
+        border-radius:12px;
+        object-fit:cover
+    }
+    .price{
+        margin-left:auto;
+        font-weight:600
+    }
+    .section{
+        padding:36px 0
+    }
+    .section-header{
+        display:flex;
+        align-items:end;
+        justify-content:space-between;
+        margin-bottom:16px
+    }
+    h2{
+        margin:0;
+        font-size:clamp(20px,3vw,32px)
+    }
+    .muted{
+        color:var(--muted);
+        font-size:14px
+    }
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:16px
+    }
+    .card{
+      background:var(--card);
+      border:1px solid rgba(0, 0, 0, 0.08);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:var(--shadow);
+      transition:transform .2s
+    }
+    .card:hover{
+        transform:translateY(-3px)
+    }
+    .cat{
+        display:flex;
+        align-items:center;
+        gap:12px}
+    .cat img{
+        width:56px;
+        height:56px;
+        border-radius:14px;
+        object-fit:cover
+    }
+    .tag{
+        font-size:12px;
+        color:var(--muted)
+    }
+    .menu{display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:16px
+    }
+    .menu .card{
+        padding:14px
+    }
+    .menu .thumb{
+        aspect-ratio:16/11;
+        border-radius:16px;
+        overflow:hidden;
+        margin-bottom:10px;
+        border:1px solid rgba(0, 0, 0, 0.06)
+    }
+    .row{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:12px
+    }
+    .pill{
+        font-size:12px;
+        padding:6px 10px;
+        border-radius:999px;
+        border:1px solid rgba(0, 0, 0, 0.14)
+    }
+    .add{
+        padding:8px 12px;
+        border-radius:12px;
+        background:var(--brand);
+        color:#fff
+    }
+    .about{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:20px;
+        align-items:center
+    }
+    .about .pic{
+        border-radius:22px;
+        overflow:hidden;
+        border:1px solid rgba(0, 0, 0, 0.08)
+    }
+    .reviews{
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:16px
+    }
+    .review{
+        padding:16px;
+        border-radius:18px;
+        background:var(--card);
+        border:1px solid rgba(0, 0, 0, 0.08)
+    }
+    .stars{
+        letter-spacing:2px
+    }
+    .footer{
+        margin-top:40px;
+        border-top:1px solid rgba(0, 0, 0, 0.08);
+        padding:26px 0;
+        color:var(--muted)
+    }
+    .foot{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:14px;
+      justify-content:space-between
+    }
+    .links{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid rgba(0, 0, 0, 0.14);
+      border-radius:14px;
+      padding:8px 12px
+    }
+    @media (max-width: 980px){
+      .hero-grid{
+        grid-template-columns:1fr
+      }
+      .about{
+        grid-template-columns:1fr
+      }
+      .menu{
+        grid-template-columns:repeat(2,1fr)
+      }
+      .grid{
+        grid-template-columns:repeat(3,1fr)
+      }
+    }
+    @media (max-width: 680px){
+      .nav-links{
+        display:none
+      }
+      .mobile-toggle{
+        display:inline-flex;
+        background:transparent;
+        border:1px solid rgba(0, 0, 0, 0.14);
+        border-radius:12px;
+        padding:8px 10px
+      }
+      .menu{
+        grid-template-columns:1fr
+      }
+      .grid{
+        grid-template-columns:1fr 1fr
+      }
+      .reviews{
+        grid-template-columns:1fr
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-row">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>FoodCart</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#home"><B>Home</B></a>
+        <a href="#categories"><b>Categories</B></a>
+        <a href="#popular"><b>Popular</b></a>
+        <a href="about.html"><b>About</b></a>
+        <a href="contact.html" class="ghost btn">Contact</a>
+        <a href="#" class="btn">Order Now</a>        
+      </nav>
+      <button class="mobile-toggle">Menu</button>
+    </div>
+  </header>
+  <section id="home" class="hero container">
+    <div class="hero-grid">
+      <div>
+        <h1 class="title">Delicious meals delivered <span style="color:var(--brand)">fast</span> to your door.</h1>
+        <p class="subtitle">Browse top restaurants, track your order in real time, and enjoy exclusive deals. Fresh, hot, and right on time.</p>
+
+        <div class="search" role="search">
+          <input type="text" placeholder="Search dishes or restaurants…" aria-label="Search" />
+          <button class="btn">Search</button>
+        </div>
+
+        <div class="hero-cta">
+          <a class="badge" href="#popular">
+            <span>🔥 Trending</span>
+          </a>
+          <a class="badge" href="#categories">
+            <span>🍜 Categories</span>
+          </a>
+          <a class="badge" href="#about">
+            <span>ℹ How it works</span>
+          </a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">🛵 <b>30-40 min</b> avg delivery</div>
+          <div class="stat">⭐ <b>4.8</b> rating</div>
+          <div class="stat">✅ <b>2k+</b> orders today</div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="phone"style="background-image:url(go1.jpg)">
+          
+          <div class="status">
+            <span>9:41</span><span>●●● 62%</span>
+          </div>
+          <div class="dish-list">
+            <div class="dish">
+              <img src="go.jpg" alt="Burger" />
+              <div>
+                <div><b>Smash Burger</b></div>
+                <div class="tag">Cheddar & pickles</div>
+              </div>
+              <div class="price">₹199</div>
+            </div>
+            <div class="dish">
+              <img src="go1.jpg" alt="Pizza" />
+              <div>
+                <div><b> Pizza</b></div>
+                <div class="tag">Wood-fired</div>
+              </div>
+              <div class="price">₹329</div>
+            </div>
+            <div class="dish">
+              <img src="salad.jpg" alt="Salad" />
+              <div>
+                <div><b>Greek Salad</b></div>
+                <div class="tag">Olives & feta</div>
+              </div>
+              <div class="price">₹179</div>
+            </div>
+            <div class="dish">
+              <img src="noodles.webp" alt="Noodles" />
+              <div>
+                <div><b>Veg Hakka Noodles</b></div>
+                <div class="tag">Spicy</div>
+              </div>
+              <div class="price">₹189</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section id="categories" class="section container">
+    <div class="section-header">
+      <h2>Browse by Category</h2>
+      <div class="muted">Top picks for you</div>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="cat">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=500" alt="Healthy Bowls">
+          <div>
+            <b>Healthy Bowls</b>
+            <div class="tag">120 options</div>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cat">
+          <img src="go1.jpg" alt="Pizzas">
+          <div>
+            <b>Pizzas</b>
+            <div class="tag">98 options</div>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cat">
+          <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?q=80&w=500" alt="Burgers">
+          <div>
+            <b>Burgers</b>
+            <div class="tag">76 options</div>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cat">
+          <img src="" alt="Desserts">
+          <div>
+            <b>Desserts</b>
+            <div class="tag">64 options</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="popular" class="section container">
+    <div class="section-header">
+      <h2>Popular Near You</h2>
+      <a class="pill" href="menu.html">View all</a>
+    </div>
+    <div class="menu">
+      
+      <article class="card">
+        <div class="thumb">
+          <img src="oip205.webp" alt="Chocolate Lava Cake">
+        </div>
+        <div class="row">
+          <div>
+            <b>Chocolate Lava Cake</b>
+            <div class="tag">20–30 min • ⭐ 4.9</div>
+          </div>
+          <div class="price">₹149</div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <span class="pill">Dessert</span>
+          <button class="add">Add</button>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb">
+          <img src="ICE.jpeg" alt="ICE CREAM">
+        </div>
+        <div class="row">
+          <div>
+            <b>ICE CREAM</b>
+            <div class="tag">30–40 min • ⭐ 4.7</div>
+          </div>
+          <div class="price">₹239</div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <span class="pill">Indian</span>
+          <button class="add">Add</button>
+        </div>
+      </article>
+      <article class="card">
+                
+        <div class="thumb">
+          <img src="PIZZA205.jpeg" alt="Pepperoni Pizza">
+        </div>
+        <div class="row">
+          <div>
+            <b>Pepperoni Pizza</b>
+            <div class="tag">25–35 min • ⭐ 4.8</div>
+          </div>
+          <div class="price">₹349</div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <span class="pill">Italian</span>
+          <button class="add">Add</button>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="about" class="section container">
+    <div class="about">
+      <div class="pic">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1400" alt="Delivery partner on scooter">
+      </div>
+      <div>
+        <h2>How it works</h2>
+        <p class="subtitle">Pick your favorites, place the order, and track the rider — all in one place. We partner with top-rated kitchens to ensure quality and punctual delivery.</p>
+        <ul class="muted" style="line-height:1.9">
+          <li>✅ Real-time order tracking</li>
+          <li>✅ Safe & hygienic packaging</li>
+          <li>✅ Exclusive app-only deals</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn" href="#order">Start Order</a>
+          <a class="ghost btn" href="#contact">Contact us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section container">
+    <div class="section-header">
+      <h2>What customers say</h2>
+      <div class="muted">Real reviews</div>
+    </div>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>“Quick delivery and the food was piping hot. Loved the tracking!”</p>
+        <div class="tag">— Anika</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>“Best pizza deals in town. Super easy ordering.”</p>
+        <div class="tag">— Rohan</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★☆</div>
+        <p>“Great variety and clean UI. Will order again.”</p>
+        <div class="tag">— Meera</div>
+      </div>
+    </div>
+  </section>
+  <footer id="contact" class="footer">
+    <div class="container foot">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>FastFood</span>
+      </div>
+      <div class="links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Support</a>
+      </div>
+      <div>© <span id="year"></span> FastFood. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.querySelector('.mobile-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle?.addEventListener('click', () => {
+      const open = links?.style.display === 'flex';
+      links.style.display = open ? 'none' : 'flex';
+      links.style.flexDirection = 'column';
+      links.style.gap = '12px';
+      links.style.position = 'absolute';
+      links.style.top = '64px';
+      links.style.right = '20px';
+      links.style.background = 'rgba(16,16,22,.95)';
+      links.style.border = '1px solid rgba(255,255,255,.12)';
+      links.style.padding = '14px';
+      links.style.borderRadius = '16px';
+      links.style.zIndex = '10';
+      links.style.boxShadow = '0 10px 30px rgba(0,0,0,.35)';
+      if (!open) {
+        links.style.display = 'flex';
+      }
+      
+    });
+  </script>
+    
+</body>
+</html>
