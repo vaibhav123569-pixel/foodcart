@@ -360,6 +360,59 @@
       }
     }
   </style>
+   <script>
+   
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      const toggle = document.querySelector('.mobile-toggle');
+      const links = document.querySelector('.nav-links');
+      toggle?.addEventListener('click', () => {
+        const open = links?.style.display === 'flex';
+        links.style.display = open ? 'none' : 'flex';
+        links.style.flexDirection = 'column';
+        links.style.gap = '12px';
+        links.style.position = 'absolute';
+        links.style.top = '64px';
+        links.style.right = '20px';
+        links.style.background = 'rgba(16,16,22,.95)';
+        links.style.border = '1px solid rgba(255,255,255,.12)';
+        links.style.padding = '14px';
+        links.style.borderRadius = '16px';
+        links.style.zIndex = '10';
+        links.style.boxShadow = '0 10px 30px rgba(0,0,0,.35)';
+      });
+    });
+
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchBtn = document.querySelector('.search button');
+      const searchInput = document.querySelector('.search input');
+      searchBtn?.addEventListener('click', function(e) {
+        e.preventDefault();
+        const query = searchInput.value.trim();
+        if (!query) {
+          alert('Please enter a search term.');
+          return;
+        }
+        fetch('/api/search?q=' + encodeURIComponent(query))
+          .then(res => res.json())
+          .then(data => {
+            
+            console.log('Search results:', data);
+            
+          })
+          .catch(err => {
+            console.error('Search error:', err);
+            alert('An error occurred while searching.');
+          });
+        alert('Searching for: ' + query);
+      });
+    });
+  </script>
 </head>
 <body>
   <header class="nav">
@@ -640,4 +693,5 @@
   </script>
     
 </body>
+
 </html>
